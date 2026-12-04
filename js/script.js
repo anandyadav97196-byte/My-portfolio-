@@ -1,12 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Storage Keys & Default Data
+  const DEFAULT_RESUME_URL = 'https://acrobat.adobe.com/id/urn:aaid:sc:AP:9f6895ba-994f-465c-bd1f-99f83416e755';
+
   const KEYS = {
     THEME: 'ay_theme',
     ACCENT: 'ay_accent',
     PIN_HASH: 'ay_pin_hash',
     PROFILE: 'ay_profile_img',
     PROJECTS: 'ay_projects',
-    CERTS: 'ay_certs'
+    CERTS: 'ay_certs',
+    RESUME: 'ay_resume'
   };
 
   const DEFAULT_PROJECTS = [
@@ -43,19 +45,24 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const DEFAULT_CERTS = [
-    { id: 'cert-1', date: '20 Sep – 20 Oct 2026', title: 'Cloud Computing Virtual Internship', issuer: 'CodeAlpha', image: '', intern: true, custom: false },
-    { id: 'cert-2', date: '30 Mar 2026', title: 'Certificate of Participation', issuer: 'ICAT', image: '', intern: false, custom: false },
-    { id: 'cert-3', date: '13 Mar 2026', title: 'Gen AI and ChatGPT for Boosting Employee Engagement', issuer: 'Alison (CPD Certified)', image: '', intern: false, custom: false },
-    { id: 'cert-4', date: '9 Mar 2026', title: 'Yuva AI for All', issuer: 'FutureSkills Prime, NASSCOM', image: '', intern: false, custom: false },
-    { id: 'cert-5', date: '1 Oct 2025', title: 'Machine Learning Using Python', issuer: 'Simplilearn SkillUP', image: '', intern: false, custom: false },
-    { id: 'cert-6', date: '12 Sep 2025', title: 'Introduction to Artificial Intelligence', issuer: 'Simplilearn SkillUP', image: '', intern: false, custom: false }
+    { id: 'cert-1', date: '20 Sep – 20 Oct 2026', title: 'Cloud Computing Virtual Internship', issuer: 'CodeAlpha', image: '', custom: false },
+    { id: 'cert-2', date: '30 Mar 2026', title: 'Certificate of Participation', issuer: 'ICAT', image: '', custom: false },
+    { id: 'cert-3', date: '13 Mar 2026', title: 'Gen AI and ChatGPT for Boosting Employee Engagement', issuer: 'Alison (CPD Certified)', image: '', custom: false },
+    { id: 'cert-4', date: '9 Mar 2026', title: 'Yuva AI for All', issuer: 'FutureSkills Prime, NASSCOM', image: '', custom: false },
+    { id: 'cert-5', date: '1 Oct 2025', title: 'Machine Learning Using Python', issuer: 'Simplilearn SkillUP', image: '', custom: false },
+    { id: 'cert-6', date: '12 Sep 2025', title: 'Introduction to Artificial Intelligence', issuer: 'Simplilearn SkillUP', image: '', custom: false }
   ];
 
   let isUnlocked = false;
   let projects = JSON.parse(localStorage.getItem(KEYS.PROJECTS)) || DEFAULT_PROJECTS;
   let certs = JSON.parse(localStorage.getItem(KEYS.CERTS)) || DEFAULT_CERTS;
+  let resumeData = JSON.parse(localStorage.getItem(KEYS.RESUME)) || {
+    type: 'link',
+    src: DEFAULT_RESUME_URL,
+    name: 'Anand_Yadav_Resume.pdf'
+  };
 
-  // Helpers
+  // Toast & Security Helpers
   const root = document.documentElement;
   const toastEl = document.getElementById('toast');
   let toastTimer;
@@ -66,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
   }
+  window.showPortfolioToast = showToast;
 
   async function hashPin(pin) {
     const data = new TextEncoder().encode(pin);
@@ -95,7 +103,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Footer Year & Typewriter
+  function readAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Year & Typewriter
   document.getElementById('year').textContent = new Date().getFullYear();
   const roles = ['Aspiring Cloud Engineer', 'AI & Python Developer', 'AWS Enthusiast', 'Full-Stack Builder'];
   const typedEl = document.getElementById('typed');
@@ -121,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   typeLoop();
 
-  // 3. Day / Night Theme Toggle
+  // Day / Night Mode
   const themeBtn = document.getElementById('themeBtn');
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
@@ -136,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`${next === 'dark' ? 'Night' : 'Day'} mode enabled`);
   });
 
-  // 4. Accent Color Swatches & Live Auto-Cycle
+  // Live Color Swatches
   const swatches = [...document.querySelectorAll('.palette button[data-a]')];
   const liveBtn = document.getElementById('liveBtn');
   let liveInterval = null;
@@ -173,22 +190,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 5. Profile Photo Loader & Fallback
+  // Profile Photo
   const avatarBox = document.getElementById('avatarBox');
   const profileImg = document.getElementById('profileImg');
   const savedProfile = localStorage.getItem(KEYS.PROFILE);
 
-  if (savedProfile) {
-    profileImg.src = savedProfile;
-  }
-  profileImg.addEventListener('error', () => {
-    avatarBox.classList.add('no-img');
-  });
-  profileImg.addEventListener('load', () => {
-    avatarBox.classList.remove('no-img');
-  });
+  if (savedProfile) profileImg.src = savedProfile;
+  profileImg.addEventListener('error', () => avatarBox.classList.add('no-img'));
+  profileImg.addEventListener('load', () => avatarBox.classList.remove('no-img'));
 
-  // 6. Owner Security PIN Lock
+  // Owner Security PIN
   const lockBtn = document.getElementById('lockBtn');
 
   function updateOwnerUI() {
@@ -221,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!existingHash) {
       openModal(`
         <h3>Create Owner Security PIN</h3>
-        <p class="sub">Set a 4+ character PIN so only you can edit your profile, projects, or certificates.</p>
+        <p class="sub">Set a 4+ character PIN so only you can edit your profile, projects, resume, or certificates.</p>
         <div class="field"><label for="newPin">New PIN / Password</label><input id="newPin" type="password" placeholder="Enter PIN (min 4 chars)"></div>
         <div class="field"><label for="confirmPin">Confirm PIN</label><input id="confirmPin" type="password" placeholder="Re-enter PIN"></div>
         <div class="modal-actions">
@@ -243,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       openModal(`
         <h3>Unlock Owner Mode</h3>
-        <p class="sub">Enter your owner PIN to enable profile, project, and certificate editing.</p>
+        <p class="sub">Enter your owner PIN to enable profile, project, resume, and certificate editing.</p>
         <div class="field"><label for="unlockPin">Owner PIN</label><input id="unlockPin" type="password" placeholder="Enter your PIN"></div>
         <div class="modal-actions">
           <button type="button" class="btn ghost" onclick="closeModal()">Cancel</button>
@@ -264,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 7. Modal System
+  // Modal System
   const modalBackdrop = document.getElementById('modalBackdrop');
   const modalBox = document.getElementById('modalBox');
 
@@ -280,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === modalBackdrop) closeModal();
   });
 
-  // 8. Profile Photo Editor
+  // Profile Photo Uploader
   document.getElementById('editProfileBtn').addEventListener('click', () => {
     if (!isUnlocked) return;
     openModal(`
@@ -290,16 +301,16 @@ document.addEventListener('DOMContentLoaded', () => {
         <input id="profileFile" type="file" accept="image/*">
       </div>
       <div class="modal-actions">
-        <button type="button" id="resetProfileBtn" class="btn btn-danger small">Reset to assets/profile.jpg</button>
+        <button type="button" id="resetProfileBtn" class="btn btn-danger small">Reset Default</button>
         <button type="button" class="btn ghost small" onclick="closeModal()">Cancel</button>
         <button type="button" id="saveProfileBtn" class="btn primary grad-bg small">Save Photo</button>
       </div>
     `);
     document.getElementById('resetProfileBtn').addEventListener('click', () => {
       localStorage.removeItem(KEYS.PROFILE);
-      profileImg.src = 'assets/profile.jpg';
+      profileImg.src = 'assets/images/profile.png';
       closeModal();
-      showToast('Reverted to assets/profile.jpg');
+      showToast('Reverted to default profile photo');
     });
     document.getElementById('saveProfileBtn').addEventListener('click', async () => {
       const file = document.getElementById('profileFile').files[0];
@@ -312,7 +323,94 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 9. Projects Rendering & Adding
+  // Resume Render & Add/Update Option
+  function renderResume() {
+    const openBtn = document.getElementById('resumeOpenBtn');
+    const dlBtn = document.getElementById('resumeDownloadBtn');
+    const label = document.getElementById('resumeLabel');
+    const fallbackCard = document.getElementById('resumeFallbackCard');
+    const frame = document.getElementById('resumeFrame');
+    const imgPrev = document.getElementById('resumeImgPreview');
+
+    openBtn.href = resumeData.src;
+    dlBtn.href = resumeData.src;
+    dlBtn.setAttribute('download', resumeData.name || 'Anand_Yadav_Resume.pdf');
+    label.textContent = `Current Resume: ${resumeData.name || 'Anand_Yadav_Resume.pdf'}`;
+
+    fallbackCard.classList.add('hidden');
+    frame.classList.add('hidden');
+    imgPrev.classList.add('hidden');
+
+    if (resumeData.type === 'pdf') {
+      frame.src = resumeData.src;
+      frame.classList.remove('hidden');
+    } else if (resumeData.type === 'image') {
+      imgPrev.src = resumeData.src;
+      imgPrev.classList.remove('hidden');
+    } else {
+      fallbackCard.classList.remove('hidden');
+    }
+  }
+
+  document.getElementById('addResumeBtn').addEventListener('click', () => {
+    if (!isUnlocked) return;
+    openModal(`
+      <h3>Add / Update Resume</h3>
+      <p class="sub">Upload a PDF or Image resume, or paste a direct resume URL.</p>
+      <div class="field">
+        <label for="resumeFile">Upload Resume File (PDF, PNG, JPG)</label>
+        <input id="resumeFile" type="file" accept="application/pdf,image/*">
+      </div>
+      <div class="field">
+        <label for="resumeUrl">Or Paste Resume Link (Adobe / Google Drive / URL)</label>
+        <input id="resumeUrl" placeholder="https://..." value="${resumeData.type === 'link' ? resumeData.src : ''}">
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="resetResumeBtn" class="btn btn-danger small">Reset Default</button>
+        <button type="button" class="btn ghost small" onclick="closeModal()">Cancel</button>
+        <button type="button" id="saveResumeBtn" class="btn primary grad-bg small">Save Resume</button>
+      </div>
+    `);
+
+    document.getElementById('resetResumeBtn').addEventListener('click', () => {
+      resumeData = { type: 'link', src: DEFAULT_RESUME_URL, name: 'Anand_Yadav_Resume.pdf' };
+      localStorage.setItem(KEYS.RESUME, JSON.stringify(resumeData));
+      renderResume();
+      closeModal();
+      showToast('Resume reset to default link');
+    });
+
+    document.getElementById('saveResumeBtn').addEventListener('click', async () => {
+      const file = document.getElementById('resumeFile').files[0];
+      const url = document.getElementById('resumeUrl').value.trim();
+
+      if (file) {
+        if (file.type === 'application/pdf') {
+          if (file.size > 3.5 * 1024 * 1024) {
+            return showToast('PDF is larger than 3.5MB; please compress or use a URL');
+          }
+          const pdfData = await readAsDataURL(file);
+          resumeData = { type: 'pdf', src: pdfData, name: file.name };
+        } else if (file.type.startsWith('image/')) {
+          const imgData = await compressImage(file, 1200, 0.85);
+          resumeData = { type: 'image', src: imgData, name: file.name };
+        } else {
+          return showToast('Please select a PDF or Image file');
+        }
+      } else if (url) {
+        resumeData = { type: 'link', src: url, name: 'Anand_Yadav_Resume.pdf' };
+      } else {
+        return showToast('Please upload a file or enter a URL');
+      }
+
+      localStorage.setItem(KEYS.RESUME, JSON.stringify(resumeData));
+      renderResume();
+      closeModal();
+      showToast('Resume updated!');
+    });
+  });
+
+  // Projects Rendering & Add
   const projectsGrid = document.getElementById('projectsGrid');
   const statProjects = document.getElementById('statProjects');
 
@@ -369,7 +467,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!title || !problem || !solution) return showToast('Title, problem, and solution are required');
       const image = file ? await compressImage(file, 900, 0.8) : '';
 
-      projects.unshift({
+      const newProj = {
         id: 'proj-' + Date.now(),
         title,
         problem,
@@ -378,15 +476,18 @@ document.addEventListener('DOMContentLoaded', () => {
         link,
         image,
         custom: true
-      });
+      };
+
+      projects.unshift(newProj);
       localStorage.setItem(KEYS.PROJECTS, JSON.stringify(projects));
+      if (window.PortfolioCloud) window.PortfolioCloud.syncProject(newProj).catch(() => {});
       renderProjects();
       closeModal();
       showToast('Project added!');
     });
   });
 
-  // 10. Certificates Rendering, Image Upload & Lightbox
+  // Certificates Rendering, Image Upload & Lightbox
   const certsGrid = document.getElementById('certsGrid');
   const statCerts = document.getElementById('statCerts');
 
@@ -472,23 +573,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!title || !issuer) return showToast('Title and issuer are required');
       const image = file ? await compressImage(file, 1000, 0.82) : '';
 
-      certs.unshift({
+      const newCert = {
         id: 'cert-' + Date.now(),
         title,
         issuer,
         date,
         image,
-        intern: false,
         custom: true
-      });
+      };
+
+      certs.unshift(newCert);
       localStorage.setItem(KEYS.CERTS, JSON.stringify(certs));
+      if (window.PortfolioCloud) window.PortfolioCloud.syncCertificate(newCert).catch(() => {});
       renderCerts();
       closeModal();
       showToast('Certificate added!');
     });
   });
 
-  // 11. Skills Filter Tabs
+  // Skills Filter Tabs
   document.querySelectorAll('.filter-tabs .tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.filter-tabs .tab').forEach(t => t.classList.remove('active'));
@@ -505,34 +608,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 12. Phone Copy & Contact Form
-  document.getElementById('copyPhoneBtn').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('8874847915');
-      showToast('Phone number 8874847915 copied!');
-    } catch {
-      showToast('Phone: 8874847915');
-    }
-  });
-
-  document.getElementById('contactForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('cName').value.trim();
-    const email = document.getElementById('cEmail').value.trim();
-    const subject = document.getElementById('cSubject').value.trim();
-    const message = document.getElementById('cMessage').value.trim();
-    const status = document.getElementById('formStatus');
-
-    if (!name || !email || !subject || !message) {
-      status.textContent = 'Please fill out all fields.';
-      return;
-    }
-    status.textContent = 'Opening your email app...';
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:anandyadav97196@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-  });
-
-  // 13. Mobile Navigation & Scroll Progress
+  // Mobile Menu & Scroll Progress
   const burger = document.getElementById('burger');
   const menu = document.getElementById('menu');
   burger.addEventListener('click', () => {
@@ -552,6 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
     topBtn.classList.toggle('show', window.scrollY > 400);
   }, { passive: true });
 
-  // Initialize UI
+  // Initialize
+  renderResume();
   updateOwnerUI();
 });

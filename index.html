@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,6 +25,7 @@
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
       <a href="#journey">Journey</a>
       <a href="#certs">Certificates</a>
       <a href="#contact">Contact</a>
@@ -58,10 +59,8 @@
         <p class="lead">Turning ideas into scalable digital solutions. Building hands-on expertise in AWS cloud infrastructure, Python development, and Generative AI.</p>
 
         <div class="btns">
-          <a class="btn primary grad-bg" href="assets/Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">View Resume</a>
+          <a class="btn primary grad-bg" href="#resume">View Resume</a>
           <a class="btn ghost" href="#projects">Explore Projects</a>
-          <button type="button" id="resumeUploadBtn" class="btn ghost owner-only hidden">📄 Change Resume</button>
-          <input type="file" id="resumeFile" accept="application/pdf,.pdf" hidden>
         </div>
 
         <div class="social">
@@ -75,7 +74,7 @@
       <div class="visual">
         <div class="avatar-wrap">
           <div class="avatar grad-bg" id="avatarBox">
-            <img id="profileImg" src="assets/profile.jpg" alt="Portrait of Anand Yadav">
+            <img id="profileImg" src="assets/images/profile.png" alt="Portrait of Anand Yadav">
             <span id="avatarFallback">AY</span>
           </div>
           <span class="chip c1">Python</span>
@@ -151,6 +150,31 @@
       <p class="sub" style="margin-top: 24px;">
         <a class="btn ghost" href="https://github.com/anandyadav97196-byte" target="_blank" rel="noopener">View All Repositories on GitHub ↗</a>
       </p>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>Curriculum Vitae &amp; Resume</h2>
+          <p class="sub" id="resumeLabel">Preview, open full screen, or download Anand Yadav's latest resume.</p>
+        </div>
+        <div class="btns" style="margin-bottom:0;">
+          <a id="resumeOpenBtn" class="btn ghost small" href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:9f6895ba-994f-465c-bd1f-99f83416e755" target="_blank" rel="noopener">Open Full Screen ↗</a>
+          <a id="resumeDownloadBtn" class="btn ghost small" href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:9f6895ba-994f-465c-bd1f-99f83416e755" download="Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">Download</a>
+          <button type="button" id="addResumeBtn" class="btn primary grad-bg small owner-only hidden">+ Add / Update Resume</button>
+        </div>
+      </div>
+
+      <div class="card resume-box" id="resumeViewerBox">
+        <div class="resume-placeholder" id="resumeFallbackCard">
+          <h3>Anand Yadav — Cloud, AI &amp; Full-Stack Developer Resume</h3>
+          <p>Click <b>Open Full Screen ↗</b> to view the cloud-hosted PDF or unlock Owner Mode to upload a direct PDF/Image preview here.</p>
+          <a class="btn primary grad-bg" href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:9f6895ba-994f-465c-bd1f-99f83416e755" target="_blank" rel="noopener">Open Resume in Adobe Acrobat ↗</a>
+        </div>
+        <iframe id="resumeFrame" class="resume-frame hidden" title="Anand Yadav Resume Preview"></iframe>
+        <img id="resumeImgPreview" class="resume-img hidden" alt="Anand Yadav Resume Preview">
+      </div>
     </section>
 
     <!-- Journey -->
@@ -249,8 +273,8 @@
     <nav aria-label="Footer">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
       <a href="#contact">Contact</a>
-      <a href="assets/Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
     <p>© <span id="year"></span> Anand Yadav</p>
   </footer>
@@ -265,68 +289,9 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
-
-  <!-- Resume upload (owner only) -->
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    var KEY = 'resumePdf';
-    var MAX = 3 * 1024 * 1024; // 3 MB
-    var btn = document.getElementById('resumeUploadBtn');
-    var input = document.getElementById('resumeFile');
-    var photoBtn = document.getElementById('editProfileBtn');
-    if (!btn || !input) { console.error('Resume button or file input not found'); return; }
-
-    // Show "Change Resume" whenever Owner Mode shows "Change Profile Photo"
-    function syncVisibility() {
-      if (!photoBtn) return;
-      var shown = !photoBtn.classList.contains('hidden') && getComputedStyle(photoBtn).display !== 'none';
-      btn.classList.toggle('hidden', !shown);
-    }
-    syncVisibility();
-    if (photoBtn) {
-      new MutationObserver(syncVisibility).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
-    }
-
-    function getStored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
-    }
-
-    function openStored(data) {
-      var bin = atob(data.split(',')[1]);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      window.open(URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })), '_blank');
-    }
-
-    // Resume links open the uploaded PDF if there is one, otherwise assets/Anand_Yadav_Resume.pdf
-    document.querySelectorAll('a[href$="Anand_Yadav_Resume.pdf"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var data = getStored();
-        if (data) { e.preventDefault(); openStored(data); }
-      });
-    });
-
-    btn.addEventListener('click', function () { input.click(); });
-
-    input.addEventListener('change', function () {
-      var file = input.files[0];
-      if (!file) return;
-      if (file.type !== 'application/pdf') { alert('Please choose a PDF file.'); input.value = ''; return; }
-      if (file.size > MAX) { alert('PDF is too large. Keep it under 3 MB.'); input.value = ''; return; }
-      var reader = new FileReader();
-      reader.onload = function () {
-        try {
-          localStorage.setItem(KEY, reader.result);
-          alert('Resume updated. Click View Resume to check it.');
-        } catch (e) {
-          alert('Could not save the resume in this browser. Try a smaller PDF.');
-        }
-        input.value = '';
-      };
-      reader.readAsDataURL(file);
-    });
-  });
-  </script>
+  <!-- Scripts -->
+  <script src="js/supabase.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
