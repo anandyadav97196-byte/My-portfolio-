@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anand Yadav | Aspiring Cloud &amp; AI Engineer</title>
+  <meta name="description" content="Portfolio of Anand Yadav, B.Tech CSE student and aspiring Cloud & AI engineer from Basti, Uttar Pradesh.">
+  <meta name="author" content="Anand Yadav">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Ensure Project & Certificate Images display cleanly across all devices */
+    .card-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: block;
+    }
+    .cert-img {
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .cert-img:hover {
+      transform: scale(1.02);
+    }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <a class="logo grad-bg" href="#home" aria-label="Anand Yadav home">AY</a>
+
+    <nav id="menu" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#journey">Journey</a>
+      <a href="#certs">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="controls">
+      <div class="palette" role="group" aria-label="Choose accent color">
+        <button type="button" data-a="#3b82f6" data-b="#8b5cf6" style="--sa:#3b82f6;--sb:#8b5cf6" aria-label="Ocean theme"></button>
+        <button type="button" data-a="#f97316" data-b="#ec4899" style="--sa:#f97316;--sb:#ec4899" aria-label="Sunset theme"></button>
+        <button type="button" data-a="#10b981" data-b="#06b6d4" style="--sa:#10b981;--sb:#06b6d4" aria-label="Emerald theme"></button>
+        <button type="button" data-a="#f43f5e" data-b="#a855f7" style="--sa:#f43f5e;--sb:#a855f7" aria-label="Rose theme"></button>
+        <button type="button" data-a="#f59e0b" data-b="#ef4444" style="--sa:#f59e0b;--sb:#ef4444" aria-label="Gold theme"></button>
+        <button type="button" class="live" id="liveBtn" aria-pressed="false">Live</button>
+      </div>
+
+      <button type="button" id="themeBtn" class="icon-btn" aria-label="Toggle day and night mode" title="Toggle Day / Night Mode">☀️</button>
+      <button type="button" id="lockBtn" class="lock-btn" aria-label="Owner security lock">🔒 Set Owner PIN</button>
+      <button type="button" id="burger" class="icon-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="badge"><span class="dot"></span> Open to internships &amp; entry-level roles</p>
+        <p class="kicker grad-text">Code. Cloud. Create.</p>
+        <h1>Anand Yadav</h1>
+        <p class="role">Aspiring Cloud &amp; AI Engineer | Software Developer | Future Innovator</p>
+        <p class="type">I'm an <span id="typed" class="accent-text"></span><span class="caret" aria-hidden="true"></span></p>
+        <p class="lead">Turning ideas into scalable digital solutions. Building hands-on expertise in AWS cloud infrastructure, Python development, and Generative AI.</p>
+
+        <div class="btns">
+          <a class="btn primary grad-bg" href="#resume">View Resume</a>
+          <a class="btn ghost" href="#projects">Explore Projects</a>
+        </div>
+
+        <div class="social">
+          <a href="https://github.com/anandyadav97196-byte" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://linkedin.com/in/anand-yadav-1ba89a383" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="tel:8874847915">+91 8874847915</a>
+          <a href="mailto:anandyadav97196@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <div class="visual">
+        <div class="avatar-wrap">
+          <div class="avatar grad-bg" id="avatarBox">
+            <!-- Profile Image strictly kept in Hero Section -->
+            <img id="profileImg" src="assets/images/pro.png.jpeg" alt="Portrait of Anand Yadav" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';">
+            <span id="avatarFallback" style="display:none;">AY</span>
+          </div>
+          <span class="chip c1">Python</span>
+          <span class="chip c2">AWS Cloud</span>
+          <span class="chip c3">Flask</span>
+          <span class="chip c4">Gen AI</span>
+        </div>
+
+        <button type="button" id="editProfileBtn" class="btn ghost owner-only hidden">📷 Change Profile Photo</button>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="stats" aria-label="Highlights">
+      <div><b id="statProjects" class="grad-text">3</b><span>Projects Built</span></div>
+      <div><b id="statCerts" class="grad-text">5</b><span>Internships &amp; Certs</span></div>
+      <div><b class="grad-text">1</b><span>Cloud Internship</span></div>
+      <div><b class="grad-text">9</b><span>Step Tech Roadmap</span></div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="sec">
+      <h2>About Me</h2>
+      <div class="two">
+        <div>
+          <p>I'm a Computer Science &amp; Engineering undergraduate passionate about turning concepts into reliable, working applications. I build full-stack web projects with Python, Flask, MySQL, and JavaScript, while actively expanding my capabilities in AWS cloud infrastructure, artificial intelligence, and automation.</p>
+          <p>My long-term vision is to bridge AI, AWS, and DevOps to engineer scalable, intelligent systems that solve real-world problems. I believe in learning by building—iterating on every project to write cleaner, more resilient code.</p>
+        </div>
+        <ul class="facts">
+          <li><b>Education</b> B.Tech CSE, SR Group of Institutions (AKTU), 2024–2028</li>
+          <li><b>Location</b> Basti, Uttar Pradesh, India</li>
+          <li><b>Core Focus</b> Software Development, AWS Cloud, AI &amp; DevOps</li>
+          <li><b>Contact</b> +91 8874847915 • anandyadav97196@gmail.com</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>Technical Skills</h2>
+          <p class="sub">Active stack is marked <span class="tag use">Using</span> and current study areas are marked <span class="tag learn">Learning</span>.</p>
+        </div>
+        <div class="filter-tabs" role="group" aria-label="Filter skills">
+          <button type="button" class="tab active" data-filter="all">All</button>
+          <button type="button" class="tab" data-filter="use">Using</button>
+          <button type="button" class="tab" data-filter="learn">Learning</button>
+        </div>
+      </div>
+
+      <div class="grid" id="skillsGrid">
+        <article class="card"><h3>Programming</h3><p><span class="tag use">Python</span><span class="tag use">Java</span><span class="tag use">C</span></p></article>
+        <article class="card"><h3>Web Development</h3><p><span class="tag use">HTML5</span><span class="tag use">CSS3</span><span class="tag use">JavaScript</span><span class="tag use">Flask</span></p></article>
+        <article class="card"><h3>Databases</h3><p><span class="tag use">MySQL</span></p></article>
+        <article class="card"><h3>Cloud &amp; Emerging Tech</h3><p><span class="tag learn">AWS (Beginner)</span><span class="tag learn">Artificial Intelligence</span><span class="tag learn">Generative AI</span><span class="tag learn">DevOps</span></p></article>
+        <article class="card"><h3>Developer Tools</h3><p><span class="tag use">Git</span><span class="tag use">GitHub</span><span class="tag use">VS Code</span><span class="tag use">Canva</span><span class="tag use">ChatGPT</span></p></article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>Featured Projects</h2>
+          <p class="sub">Real-world software projects built from scratch.</p>
+        </div>
+        <button type="button" id="addProjectBtn" class="btn primary grad-bg owner-only hidden">+ Add Project</button>
+      </div>
+
+      <div class="grid" id="projectsGrid">
+        <!-- Project 1: LinguaLearn -->
+        <article class="card">
+          <img class="card-img" src="assets/projects/lingualearn.png" alt="LinguaLearn AI Language App Screenshot">
+          <h3>LinguaLearn — Language Learning Platform</h3>
+          <p class="sub">An interactive web platform designed to help users practice and master new languages with structured lessons and quizzes.</p>
+          <p><span class="tag use">Python</span><span class="tag use">Flask</span><span class="tag use">HTML/CSS</span><span class="tag use">JavaScript</span></p>
+          <div class="card-actions">
+            <a class="btn ghost small" href="https://github.com/anandyadav97196-byte" target="_blank" rel="noopener">Source Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 2: Hotel Management System -->
+        <article class="card">
+          <img class="card-img" src="assets/projects/hotel.png" alt="Hotel Management System Screenshot">
+          <h3>Hotel Management System</h3>
+          <p class="sub">Full-stack room booking, check-in/check-out tracking, and billing automation system backed by a relational database.</p>
+          <p><span class="tag use">Python</span><span class="tag use">Flask</span><span class="tag use">MySQL</span></p>
+          <div class="card-actions">
+            <a class="btn ghost small" href="https://github.com/anandyadav97196-byte" target="_blank" rel="noopener">Source Code ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 3: Flashcard Study App -->
+        <article class="card">
+          <img class="card-img" src="assets/projects/flashcard.png" alt="Flashcard Study App Screenshot">
+          <h3>Smart Flashcard Study App</h3>
+          <p class="sub">Active-recall flashcard generator and study tool built for quick revision, custom deck creation, and progress tracking.</p>
+          <p><span class="tag use">JavaScript</span><span class="tag use">HTML5</span><span class="tag use">CSS3</span></p>
+          <div class="card-actions">
+            <a class="btn ghost small" href="https://github.com/anandyadav97196-byte" target="_blank" rel="noopener">Source Code ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="sub" style="margin-top: 24px;">
+        <a class="btn ghost" href="https://github.com/anandyadav97196-byte" target="_blank" rel="noopener">View All Repositories on GitHub ↗</a>
+      </p>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>Curriculum Vitae &amp; Resume</h2>
+          <p class="sub" id="resumeLabel">Preview, open full screen, or download Anand Yadav's latest resume.</p>
+        </div>
+        <div class="btns" style="margin-bottom:0;">
+          <a id="resumeOpenBtn" class="btn ghost small" href="assets/resume/Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">Open Full Screen ↗</a>
+          <a id="resumeDownloadBtn" class="btn ghost small" href="assets/resume/Anand_Yadav_Resume.pdf" download="Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">Download</a>
+          <button type="button" id="addResumeBtn" class="btn primary grad-bg small owner-only hidden">+ Add / Update Resume</button>
+        </div>
+      </div>
+
+      <div class="card resume-box" id="resumeViewerBox">
+        <div class="resume-placeholder hidden" id="resumeFallbackCard">
+          <h3>Anand Yadav — Cloud, AI &amp; Full-Stack Developer Resume</h3>
+          <p>Tap <b>Open Full Screen ↗</b> or <b>Download</b> to view the resume PDF on your device.</p>
+          <a class="btn primary grad-bg" href="assets/resume/Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">Open Resume PDF ↗</a>
+        </div>
+        <iframe id="resumeFrame" class="resume-frame" src="assets/resume/Anand_Yadav_Resume.pdf" title="Anand Yadav Resume Preview"></iframe>
+        <img id="resumeImgPreview" class="resume-img hidden" alt="Anand Yadav Resume Preview">
+        <p class="sub" style="margin-top:12px;text-align:center;">Mobile browser? <a href="assets/resume/Anand_Yadav_Resume.pdf" target="_blank" rel="noopener" class="accent-text">Tap here to open Resume PDF full screen ↗</a></p>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section id="journey" class="sec">
+      <h2>Engineering Roadmap: AI + Cloud + DevOps</h2>
+      <ol class="timeline">
+        <li><b>1. Programming Fundamentals</b> Core syntax, OOP, and problem-solving in Java and Python</li>
+        <li><b>2. Data Structures &amp; Algorithms</b> Algorithmic efficiency and logical thinking</li>
+        <li><b>3. Full-Stack Web &amp; Backend</b> RESTful routing, templates, and relational schemas with Flask &amp; MySQL</li>
+        <li><b>4. AWS Cloud Computing</b> Core compute, storage, IAM, and networking labs</li>
+        <li><b>5. Linux &amp; Networking</b> Command-line administration, SSH, DNS, and HTTP fundamentals</li>
+        <li><b>6. Docker &amp; Containers</b> Packaging portable, reproducible application environments</li>
+        <li><b>7. CI/CD &amp; DevOps</b> Automated testing, build pipelines, and cloud deployments</li>
+        <li><b>8. Generative AI &amp; LLMs</b> Prompt engineering, embeddings, and foundation model APIs</li>
+        <li><b>9. Cloud-Native AI Integration</b> Deploying intelligent, scalable AI workflows on AWS</li>
+      </ol>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="sec">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li><b>B.Tech, Computer Science &amp; Engineering</b> SR Group of Institutions (AKTU) • 2024–2028</li>
+        <li><b>Class XII (Intermediate)</b> CBS Inter College, UP Board • 2024 • 72.23%</li>
+        <li><b>Class X (High School)</b> CBS Inter College, UP Board • 2022 • 75.33%</li>
+      </ol>
+    </section>
+
+    <!-- Certificates (Updated with Actual Certificate Images) -->
+    <section id="certs" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>Internship &amp; Certifications</h2>
+          <p class="sub">Click any certificate image to view full screen. Unlock Owner Mode to upload images or add new entries.</p>
+        </div>
+        <button type="button" id="addCertBtn" class="btn primary grad-bg owner-only hidden">+ Add Certificate with Image</button>
+      </div>
+
+      <div class="grid" id="certsGrid">
+        <!-- Cert 1: CodeAlpha Virtual Internship -->
+        <article class="card">
+          <img class="card-img cert-img" src="assets/images/virtualinternship.png.jpeg" alt="CodeAlpha Cloud Computing Virtual Internship Certificate" onclick="openImageModal(this.src, 'CodeAlpha Cloud Computing Virtual Internship')">
+          <h3>Cloud Computing Virtual Internship — CodeAlpha</h3>
+          <p class="sub">Completed 1-month virtual internship in Cloud Computing (20 Sept 2026 – 20 Oct 2026) • ID: CA/DF1/301002.</p>
+          <div class="card-actions">
+            <a class="btn ghost small" href="assets/images/virtualinternship.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
+          </div>
+        </article>
+
+        <!-- Cert 2: Introduction to Artificial Intelligence -->
+        <article class="card">
+          <img class="card-img cert-img" src="assets/images/introductionai.png.jpeg" alt="Introduction to Artificial Intelligence Certificate" onclick="openImageModal(this.src, 'Introduction to Artificial Intelligence — Simplilearn')">
+          <h3>Introduction to Artificial Intelligence — Simplilearn</h3>
+          <p class="sub">Completed SkillUP certification covering core AI concepts, neural networks, and intelligent systems (Sept 2025).</p>
+          <div class="card-actions">
+            <a class="btn ghost small" href="assets/images/introductionai.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
+          </div>
+        </article>
+
+        <!-- Cert 3: Machine Learning Using Python -->
+        <article class="card">
+          <img class="card-img cert-img" src="assets/images/MLusingpython.png.jpeg" alt="Machine Learning Using Python Certificate" onclick="openImageModal(this.src, 'Machine Learning Using Python — Simplilearn')">
+          <h3>Machine Learning Using Python — Simplilearn</h3>
+          <p class="sub">Certified in supervised/unsupervised learning algorithms and Python ML libraries (Oct 2025).</p>
+          <div class="card-actions">
+            <a class="btn ghost small" href="assets/images/MLusingpython.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
+          </div>
+        </article>
+
+        <!-- Cert 4: YCAT Internship Common Aptitude Test -->
+        <article class="card">
+          <img class="card-img cert-img" src="assets/images/participation.png.jpeg" alt="YCAT Internship Common Aptitude Test Certificate" onclick="openImageModal(this.src, 'YCAT Internship Common Aptitude Test')">
+          <h3>Internship Common Aptitude Test — YCAT</h3>
+          <p class="sub">Certificate of Participation in YCAT assessment (30 March 2026) • Cert No: CIT-P-3145169.</p>
+          <div class="card-actions">
+            <a class="btn ghost small" href="assets/images/participation.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
+          </div>
+        </article>
+
+        <!-- Cert 5: certificate.pdf -->
+        <article class="card">
+          <div class="card-img" style="display:flex;align-items:center;justify-content:center;background:rgba(59,130,246,0.12);font-weight:600;font-size:1.1rem;">
+            📄 Official PDF Certificate
+          </div>
+          <h3>Additional Course Completion Certificate</h3>
+          <p class="sub">Official PDF credential stored in portfolio repository.</p>
+          <div class="card-actions">
+            <a class="btn primary grad-bg small" href="assets/certificates/certificate.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+            <a class="btn ghost small" href="assets/certificates/certificate.pdf" download="Anand_Yadav_Certificate.pdf">Download</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="sec">
+      <h2>Have an idea? Let's build something together.</h2>
+      <div class="two">
+        <form id="contactForm" novalidate>
+          <label for="cName">Name</label>
+          <input id="cName" required autocomplete="name" placeholder="Your name">
+
+          <label for="cEmail">Email</label>
+          <input id="cEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+
+          <label for="cSubject">Subject</label>
+          <input id="cSubject" required placeholder="Internship / Project Collaboration">
+
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" rows="5" required placeholder="Tell me about your project or opportunity..."></textarea>
+
+          <p id="formStatus" role="status"></p>
+          <button class="btn primary grad-bg" type="submit">Send Message</button>
+        </form>
+
+        <div class="links">
+          <div class="card phone-card">
+            <div>
+              <h3>Phone / WhatsApp</h3>
+              <p><a href="tel:8874847915" class="accent-text">+91 8874847915</a></p>
+            </div>
+            <button type="button" id="copyPhoneBtn" class="btn ghost small">Copy</button>
+          </div>
+
+          <a class="card" href="mailto:anandyadav97196@gmail.com">
+            <h3>Email</h3>
+            <p>anandyadav97196@gmail.com</p>
+          </a>
+
+          <a class="card" href="https://linkedin.com/in/anand-yadav-1ba89a383" target="_blank" rel="noopener">
+            <h3>LinkedIn</h3>
+            <p>linkedin.com/in/anand-yadav-1ba89a383</p>
+          </a>
+
+          <a class="card" href="https://github.com/anandyadav97196-byte" target="_blank" rel="noopener">
+            <h3>GitHub</h3>
+            <p>github.com/anandyadav97196-byte</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <b>Anand Yadav</b>
+      <p>Designed with passion, powered by curiosity, and built for the cloud.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>© <span id="year"></span> Anand Yadav</p>
+  </footer>
+
+  <a id="top" class="grad-bg" href="#home" aria-label="Back to top">↑</a>
+
+  <!-- Modal Backdrop -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lightbox Helper for Certificate Images -->
+  <script>
+    function openImageModal(src, title) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const box = document.getElementById('modalBox');
+      if (!backdrop || !box) {
+        window.open(src, '_blank');
+        return;
+      }
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="margin:0;">${title}</h3>
+          <button type="button" class="btn ghost small" onclick="document.getElementById('modalBackdrop').classList.add('hidden')">✕ Close</button>
+        </div>
+        <img src="${src}" alt="${title}" style="width:100%;max-height:75vh;object-fit:contain;border-radius:8px;">
+      `;
+      backdrop.classList.remove('hidden');
+    }
+  </script>
+
+  <!-- Scripts -->
+  <script src="js/supabase.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
