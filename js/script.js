@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const DEFAULT_RESUME_URL = 'https://acrobat.adobe.com/id/urn:aaid:sc:AP:9f6895ba-994f-465c-bd1f-99f83416e755';
+  const DEFAULT_RESUME_URL = 'assets/resume/Anand_Yadav_Resume.pdf';
 
   const KEYS = {
     THEME: 'ay_theme',
@@ -45,9 +45,9 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const DEFAULT_CERTS = [
-    { id: 'cert-1', date: '20 Sep – 20 Oct 2026', title: 'Cloud Computing Virtual Internship', issuer: 'CodeAlpha', image: '', custom: false },
-    { id: 'cert-2', date: '30 Mar 2026', title: 'Certificate of Participation', issuer: 'ICAT', image: '', custom: false },
-    { id: 'cert-3', date: '13 Mar 2026', title: 'Gen AI and ChatGPT for Boosting Employee Engagement', issuer: 'Alison (CPD Certified)', image: '', custom: false },
+    { id: 'cert-1', date: '20 Sep – 20 Oct 2026', title: 'Cloud Computing Virtual Internship', issuer: 'CodeAlpha', image: 'assets/images/asd.png.jpeg', custom: false },
+    { id: 'cert-2', date: '30 Mar 2026', title: 'AWS Cloud & Foundation Models', issuer: 'AWS / Cloud Training', image: 'assets/images/assfm.png.jpeg', custom: false },
+    { id: 'cert-3', date: '13 Mar 2026', title: 'Full-Stack Web Development', issuer: 'Web Development Certification', image: 'assets/images/wdfs.png.jpeg', custom: false },
     { id: 'cert-4', date: '9 Mar 2026', title: 'Yuva AI for All', issuer: 'FutureSkills Prime, NASSCOM', image: '', custom: false },
     { id: 'cert-5', date: '1 Oct 2025', title: 'Machine Learning Using Python', issuer: 'Simplilearn SkillUP', image: '', custom: false },
     { id: 'cert-6', date: '12 Sep 2025', title: 'Introduction to Artificial Intelligence', issuer: 'Simplilearn SkillUP', image: '', custom: false }
@@ -55,9 +55,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let isUnlocked = false;
   let projects = JSON.parse(localStorage.getItem(KEYS.PROJECTS)) || DEFAULT_PROJECTS;
-  let certs = JSON.parse(localStorage.getItem(KEYS.CERTS)) || DEFAULT_CERTS;
+  let storedCerts = JSON.parse(localStorage.getItem(KEYS.CERTS));
+  let certs = storedCerts
+    ? storedCerts.map(c => {
+        const def = DEFAULT_CERTS.find(d => d.id === c.id);
+        return (!c.image && def && def.image) ? { ...c, image: def.image } : c;
+      })
+    : DEFAULT_CERTS;
   let resumeData = JSON.parse(localStorage.getItem(KEYS.RESUME)) || {
-    type: 'link',
+    type: 'pdf',
     src: DEFAULT_RESUME_URL,
     name: 'Anand_Yadav_Resume.pdf'
   };
@@ -308,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `);
     document.getElementById('resetProfileBtn').addEventListener('click', () => {
       localStorage.removeItem(KEYS.PROFILE);
-      profileImg.src = 'assets/images/profile.png';
+      profileImg.src = 'assets/images/pro.png.jpeg';
       closeModal();
       showToast('Reverted to default profile photo');
     });
@@ -373,7 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `);
 
     document.getElementById('resetResumeBtn').addEventListener('click', () => {
-      resumeData = { type: 'link', src: DEFAULT_RESUME_URL, name: 'Anand_Yadav_Resume.pdf' };
+      resumeData = { type: 'pdf', src: DEFAULT_RESUME_URL, name: 'Anand_Yadav_Resume.pdf' };
       localStorage.setItem(KEYS.RESUME, JSON.stringify(resumeData));
       renderResume();
       closeModal();

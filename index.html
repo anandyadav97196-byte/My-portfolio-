@@ -219,20 +219,21 @@
           <p class="sub" id="resumeLabel">Preview, open full screen, or download Anand Yadav's latest resume.</p>
         </div>
         <div class="btns" style="margin-bottom:0;">
-          <a id="resumeOpenBtn" class="btn ghost small" href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:9f6895ba-994f-465c-bd1f-99f83416e755" target="_blank" rel="noopener">Open Full Screen ↗</a>
-          <a id="resumeDownloadBtn" class="btn ghost small" href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:9f6895ba-994f-465c-bd1f-99f83416e755" download="Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">Download</a>
+          <a id="resumeOpenBtn" class="btn ghost small" href="assets/resume/Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">Open Full Screen ↗</a>
+          <a id="resumeDownloadBtn" class="btn ghost small" href="assets/resume/Anand_Yadav_Resume.pdf" download="Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">Download</a>
           <button type="button" id="addResumeBtn" class="btn primary grad-bg small owner-only hidden">+ Add / Update Resume</button>
         </div>
       </div>
 
       <div class="card resume-box" id="resumeViewerBox">
-        <div class="resume-placeholder" id="resumeFallbackCard">
+        <div class="resume-placeholder hidden" id="resumeFallbackCard">
           <h3>Anand Yadav — Cloud, AI &amp; Full-Stack Developer Resume</h3>
-          <p>Click <b>Open Full Screen ↗</b> to view the cloud-hosted PDF or unlock Owner Mode to upload a direct PDF/Image preview here.</p>
-          <a class="btn primary grad-bg" href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:9f6895ba-994f-465c-bd1f-99f83416e755" target="_blank" rel="noopener">Open Resume in Adobe Acrobat ↗</a>
+          <p>Tap <b>Open Full Screen ↗</b> or <b>Download</b> to view the resume PDF on your device.</p>
+          <a class="btn primary grad-bg" href="assets/resume/Anand_Yadav_Resume.pdf" target="_blank" rel="noopener">Open Resume PDF ↗</a>
         </div>
-        <iframe id="resumeFrame" class="resume-frame hidden" title="Anand Yadav Resume Preview"></iframe>
+        <iframe id="resumeFrame" class="resume-frame" src="assets/resume/Anand_Yadav_Resume.pdf" title="Anand Yadav Resume Preview"></iframe>
         <img id="resumeImgPreview" class="resume-img hidden" alt="Anand Yadav Resume Preview">
+        <p class="sub" style="margin-top:12px;text-align:center;">Mobile browser? <a href="assets/resume/Anand_Yadav_Resume.pdf" target="_blank" rel="noopener" class="accent-text">Tap here to open Resume PDF full screen ↗</a></p>
       </div>
     </section>
 

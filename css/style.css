@@ -363,3 +363,8 @@ footer nav a:hover { color: var(--a); }
   }
   #menu.open { display: flex; }
 }
+
+@media (max-width: 640px) {
+  .resume-frame { height: 420px; }
+  .card-thumb { height: 170px; }
+}
