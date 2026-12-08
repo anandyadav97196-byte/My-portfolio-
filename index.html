@@ -99,7 +99,7 @@
       <div class="visual">
         <div class="avatar-wrap">
           <div class="avatar grad-bg" id="avatarBox">
-            <!-- Updated to match assets/images/pro.png.jpeg -->
+            <!-- Profile Image strictly kept in Hero Section -->
             <img id="profileImg" src="assets/images/pro.png.jpeg" alt="Portrait of Anand Yadav" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';">
             <span id="avatarFallback" style="display:none;">AY</span>
           </div>
@@ -116,7 +116,7 @@
     <!-- Highlights -->
     <section class="stats" aria-label="Highlights">
       <div><b id="statProjects" class="grad-text">3</b><span>Projects Built</span></div>
-      <div><b id="statCerts" class="grad-text">4</b><span>Internships &amp; Certs</span></div>
+      <div><b id="statCerts" class="grad-text">5</b><span>Internships &amp; Certs</span></div>
       <div><b class="grad-text">1</b><span>Cloud Internship</span></div>
       <div><b class="grad-text">9</b><span>Step Tech Roadmap</span></div>
     </section>
@@ -161,7 +161,7 @@
       </div>
     </section>
 
-    <!-- Projects (Pre-populated with assets/projects/ images) -->
+    <!-- Projects -->
     <section id="projects" class="sec">
       <div class="sec-head">
         <div>
@@ -263,7 +263,7 @@
       </ol>
     </section>
 
-    <!-- Certificates (Pre-populated with assets/images/ & assets/certificates/) -->
+    <!-- Certificates (Updated with Actual Certificate Images) -->
     <section id="certs" class="sec">
       <div class="sec-head">
         <div>
@@ -274,42 +274,52 @@
       </div>
 
       <div class="grid" id="certsGrid">
-        <!-- Cert 1: asd.png.jpeg -->
+        <!-- Cert 1: CodeAlpha Virtual Internship -->
         <article class="card">
-          <img class="card-img cert-img" src="assets/images/asd.png.jpeg" alt="AWS / Software Development Certificate" onclick="openImageModal(this.src, 'AWS & Software Development Certification')">
-          <h3>AWS &amp; Software Development</h3>
-          <p class="sub">Verified technical certification in cloud fundamentals and software engineering practices.</p>
+          <img class="card-img cert-img" src="assets/images/virtualinternship.png.jpeg" alt="CodeAlpha Cloud Computing Virtual Internship Certificate" onclick="openImageModal(this.src, 'CodeAlpha Cloud Computing Virtual Internship')">
+          <h3>Cloud Computing Virtual Internship — CodeAlpha</h3>
+          <p class="sub">Completed 1-month virtual internship in Cloud Computing (20 Sept 2026 – 20 Oct 2026) • ID: CA/DF1/301002.</p>
           <div class="card-actions">
-            <a class="btn ghost small" href="assets/images/asd.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
+            <a class="btn ghost small" href="assets/images/virtualinternship.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
           </div>
         </article>
 
-        <!-- Cert 2: assfm.png.jpeg -->
+        <!-- Cert 2: Introduction to Artificial Intelligence -->
         <article class="card">
-          <img class="card-img cert-img" src="assets/images/assfm.png.jpeg" alt="AWS Cloud & Foundation Models Certificate" onclick="openImageModal(this.src, 'AWS Cloud & Foundation Models Certification')">
-          <h3>AWS Cloud &amp; Foundation Models</h3>
-          <p class="sub">Hands-on training in cloud infrastructure, IAM, and generative AI foundation models.</p>
+          <img class="card-img cert-img" src="assets/images/introductionai.png.jpeg" alt="Introduction to Artificial Intelligence Certificate" onclick="openImageModal(this.src, 'Introduction to Artificial Intelligence — Simplilearn')">
+          <h3>Introduction to Artificial Intelligence — Simplilearn</h3>
+          <p class="sub">Completed SkillUP certification covering core AI concepts, neural networks, and intelligent systems (Sept 2025).</p>
           <div class="card-actions">
-            <a class="btn ghost small" href="assets/images/assfm.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
+            <a class="btn ghost small" href="assets/images/introductionai.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
           </div>
         </article>
 
-        <!-- Cert 3: wdfs.png.jpeg -->
+        <!-- Cert 3: Machine Learning Using Python -->
         <article class="card">
-          <img class="card-img cert-img" src="assets/images/wdfs.png.jpeg" alt="Web Development Full Stack Certificate" onclick="openImageModal(this.src, 'Full-Stack Web Development Certification')">
-          <h3>Full-Stack Web Development</h3>
-          <p class="sub">Completed comprehensive training in modern front-end and back-end web application development.</p>
+          <img class="card-img cert-img" src="assets/images/MLusingpython.png.jpeg" alt="Machine Learning Using Python Certificate" onclick="openImageModal(this.src, 'Machine Learning Using Python — Simplilearn')">
+          <h3>Machine Learning Using Python — Simplilearn</h3>
+          <p class="sub">Certified in supervised/unsupervised learning algorithms and Python ML libraries (Oct 2025).</p>
           <div class="card-actions">
-            <a class="btn ghost small" href="assets/images/wdfs.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
+            <a class="btn ghost small" href="assets/images/MLusingpython.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
           </div>
         </article>
 
-        <!-- Cert 4: certificate.pdf -->
+        <!-- Cert 4: YCAT Internship Common Aptitude Test -->
+        <article class="card">
+          <img class="card-img cert-img" src="assets/images/participation.png.jpeg" alt="YCAT Internship Common Aptitude Test Certificate" onclick="openImageModal(this.src, 'YCAT Internship Common Aptitude Test')">
+          <h3>Internship Common Aptitude Test — YCAT</h3>
+          <p class="sub">Certificate of Participation in YCAT assessment (30 March 2026) • Cert No: CIT-P-3145169.</p>
+          <div class="card-actions">
+            <a class="btn ghost small" href="assets/images/participation.png.jpeg" target="_blank" rel="noopener">View Full Size ↗</a>
+          </div>
+        </article>
+
+        <!-- Cert 5: certificate.pdf -->
         <article class="card">
           <div class="card-img" style="display:flex;align-items:center;justify-content:center;background:rgba(59,130,246,0.12);font-weight:600;font-size:1.1rem;">
             📄 Official PDF Certificate
           </div>
-          <h3>Internship / Course Completion Certificate</h3>
+          <h3>Additional Course Completion Certificate</h3>
           <p class="sub">Official PDF credential stored in portfolio repository.</p>
           <div class="card-actions">
             <a class="btn primary grad-bg small" href="assets/certificates/certificate.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
